@@ -1,0 +1,20 @@
+name: Renomear index
+on:
+  push:
+    paths:
+      - ".github/workflows/rename-index.yml"
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renomear arquivo
+        run: |
+          git config user.name "dlard707"
+          git config user.email "dlard707@users.noreply.github.com"
+          git mv edukabots.html index.html
+          git rm .github/workflows/rename-index.yml
+          git commit -m "Adiciona Galeria de Fotos e menu hambúrguer"
+          git push origin HEAD:main
